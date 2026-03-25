@@ -1,12 +1,11 @@
 Package: rain4drain
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Tools for working rainfall-times-series
 Version: 0.1.0
-Author: Who wrote it
-Maintainer: The package maintainer <yourself@somewhere.net>
-Description: More about what it does (maybe more than one line)
-    Use four spaces when indenting paragraphs within the Description.
-License: What license is it under?
+Author: Philipp Birkholz
+Maintainer: The package maintainer <philipp-birkholz@gmx.de>
+Description: The package offers Tools for reading, manpulation and writing rainfall data.
+License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 URL: https://github.com/philbirk/rain4drain

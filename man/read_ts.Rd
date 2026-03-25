@@ -4,13 +4,7 @@
 \alias{read_ts}
 \title{Read time-series from vector-data}
 \usage{
-read_ts(
-  timestamp = NULL,
-  station = NULL,
-  rain_depth_mm = NULL,
-  rain_depth_min = NULL,
-  rain_depth_max = NULL
-)
+read_ts(timestamp, station, rain_depth_mm)
 }
 \arguments{
 \item{timestamp}{datetime of rainfall}
@@ -27,16 +21,20 @@ read_ts(
 Returns a data.table with valid and plausible rainfall-data
 }
 \description{
-Read time-series from vector-data
+Function reads vector of timestamp of class POSIXlt and
+rain_depth_mm of class numeric and a single station as character value.
+The function creates a data.table from the vectors.
 }
 \examples{
-read_ts(
 timestamp = seq(lubridate::ymd_hms("2000-01-01 00:00:00"),
                 lubridate::ymd_hms("2000-01-02 00:00:00"), "
-                5 min"),
-station = "0101",
-rain_depth_mm = sample(0.1:9.1, size = 289, replace = T),
-rain_depth_min = 0.1
-rain_depth_max = 20
+                5 min")
+station = '0101'
+rain_depth_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
+
+read_ts(
+timestamp = timestamp,
+station = station,
+rain_depth_mm = rain_depth_mm
 )
 }

@@ -2,6 +2,12 @@
 # ------------------------------------------------------------------------------
 #' Read time-series from vector-data
 #'
+#' @description
+#' Function reads vector of timestamp of class POSIXlt and
+#' rain_depth_mm of class numeric and a single station as character value.
+#' The function creates a data.table from the vectors.
+#'
+#'
 #' @param timestamp      datetime of rainfall
 #' @param station        abbreviation of the station with four characters
 #' @param rain_depth_mm  rainfall depth values in mm
@@ -12,20 +18,21 @@
 #' @export
 #'
 #' @examples
-#' read_ts(
 #' timestamp = seq(lubridate::ymd_hms("2000-01-01 00:00:00"),
 #'                 lubridate::ymd_hms("2000-01-02 00:00:00"), "
-#'                 5 min"),
-#' station = "0101",
-#' rain_depth_mm = sample(0.1:9.1, size = 289, replace = T),
-#' rain_depth_min = 0.1
-#' rain_depth_max = 20
+#'                 5 min")
+#' station = '0101'
+#' rain_depth_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
+#'
+#' read_ts(
+#' timestamp = timestamp,
+#' station = station,
+#' rain_depth_mm = rain_depth_mm
 #' )
-read_ts <- function(timestamp = NULL,
-                    station = NULL,
-                    rain_depth_mm = NULL,
-                    rain_depth_min = NULL,
-                    rain_depth_max = NULL) {
+read_ts <- function(timestamp,
+                    station,
+                    rain_depth_mm
+) {
   # ckecks ---------------------------------------------------------------------
   stopifnot(is.finite.POSIXlt(timestamp))
   stopifnot(is.character(station))
@@ -34,10 +41,10 @@ read_ts <- function(timestamp = NULL,
   # debug ----------------------------------------------------------------------
   debug <- F
   if (debug == T) {
-    timestamp <- seq(lubridate::ymd_hms("2000-01-01 00:00:00"),
-                     lubridate::ymd_hms("2000-01-02 00:00:00"),
-                     "5 min")
-    station <- "0101_Station"
+    timestamp <- seq(lubridate::ymd_hms('2000-01-01 00:00:00'),
+                     lubridate::ymd_hms('2000-01-02 00:00:00'),
+                     '5 min')
+    station <- '0101_Station'
     rain_depth_mm <- sample(0.1:9.1,
                             size = length(timestamp),
                             replace = T)
@@ -49,17 +56,10 @@ read_ts <- function(timestamp = NULL,
   dt_ts <- data.table::data.table(timestamp = timestamp,
                                   station = substr(station, 1, 4),
                                   rain_depth_mm = rain_depth_mm)
-
-  # valid data
-  dt_ts[!is.na(rain_depth_mm) & !is.na(timestamp)]
-  # plausible data
-  dt_ts[rain_depth_mm >= rain_depth_min & rh <= rain_depth_max]
-  # exclude data without rain
-  dt_ts[rain_depth_mm > 0]
   # ............................................................................
   # ____________________________________________________________________________
   # return ---------------------------------------------------------------------
-  writeLines("returned a data.table")
+  writeLines('returned a data.table')
   dt_ts
   # ____________________________________________________________________________
 }
