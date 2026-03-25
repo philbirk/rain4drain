@@ -11,3 +11,4 @@ Encoding: UTF-8
 LazyData: true
 URL: https://github.com/philbirk/rain4drain
 BugReports: https://github.com/philbirk/rain4drain/issues
+RoxygenNote: 7.3.3
