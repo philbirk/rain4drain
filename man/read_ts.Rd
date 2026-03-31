@@ -4,37 +4,46 @@
 \alias{read_ts}
 \title{Read time-series from vector-data}
 \usage{
-read_ts(timestamp, station, rain_depth_mm)
+read_ts(station, timestamp, precip_mm, flag = "M")
 }
 \arguments{
-\item{timestamp}{datetime of rainfall}
-
 \item{station}{abbreviation of the station with four characters}
 
-\item{rain_depth_mm}{rainfall depth values in mm}
+\item{timestamp}{datetime of rainfall}
 
-\item{rain_depth_min}{minimum amount of rainfall-values in mm}
+\item{precip_mm}{precipitation values in mm}
 
-\item{rain_depth_max}{maximum amount of plausible rainfall-values in mm}
+\item{flag}{flag of data
+('M' = measured, V' = validated, 'A' = no-record)}
 }
 \value{
 Returns a data.table with valid and plausible rainfall-data
 }
 \description{
 Function reads vector of timestamp of class POSIXlt and
-rain_depth_mm of class numeric and a single station as character value.
+precip_mm of class numeric and flag of class character for a single station.
 The function creates a data.table from the vectors.
 }
 \examples{
+station = '0101'
 timestamp = seq(lubridate::ymd_hms("2000-01-01 00:00:00"),
                 lubridate::ymd_hms("2000-01-02 00:00:00"), "
                 5 min")
-station = '0101'
-rain_depth_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
+precip_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
 
 read_ts(
 timestamp = timestamp,
 station = station,
-rain_depth_mm = rain_depth_mm
+precip_mm = precip_mm
+)
+
+
+flag <- rep('M', times = length(timestamp))
+
+read_ts(
+timestamp = timestamp,
+station = station,
+precip_mm = precip_mm,
+flag = flag
 )
 }

@@ -4,13 +4,14 @@
 #'
 #' @description
 #' Function reads vector of timestamp of class POSIXlt and
-#' precip_mm of class numeric and a single station as character value.
+#' precip_mm of class numeric and flag of class character for a single station.
 #' The function creates a data.table from the vectors.
 #'
-#'
-#' @param timestamp      datetime of rainfall
 #' @param station        abbreviation of the station with four characters
+#' @param timestamp      datetime of rainfall
 #' @param precip_mm      precipitation values in mm
+#' @param flag           flag of data
+#'                       ('M' = measured, V' = validated, 'A' = no-record)
 #'
 #' @return Returns a data.table with valid and plausible rainfall-data
 #' @export
@@ -31,7 +32,7 @@
 #'
 #' flag <- rep('M', times = length(timestamp))
 #'
-#' #' read_ts(
+#' read_ts(
 #' timestamp = timestamp,
 #' station = station,
 #' precip_mm = precip_mm,
@@ -40,7 +41,7 @@
 read_ts <- function(station,
                     timestamp,
                     precip_mm,
-                    flag
+                    flag = 'M'
 ) {
   # ckecks ---------------------------------------------------------------------
   stopifnot(is.character(station))
