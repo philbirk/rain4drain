@@ -21,27 +21,6 @@
 #' @export
 #'
 #' @examples
-#' station = '0101'
-#' timestamp = seq(lubridate::ymd_hms("2000-01-01 00:00:00"),
-#'                 lubridate::ymd_hms("2000-01-02 00:00:00"), "
-#'                 5 min")
-#' precip_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
-#'
-#' read_ts(
-#' timestamp = timestamp,
-#' station = station,
-#' precip_mm = precip_mm
-#' )
-#'
-#'
-#' flag <- rep('M', times = length(timestamp))
-#'
-#' read_ts(
-#' timestamp = timestamp,
-#' station = station,
-#' precip_mm = precip_mm,
-#' flag = flag
-#' )
 read_ts <- function(station,
                     timestamp,
                     precip_mm,
