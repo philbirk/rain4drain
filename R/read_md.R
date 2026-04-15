@@ -6,6 +6,10 @@
 #' flags indicate measured, validated (better as measuered) and no-record data.
 #' Timezones different drom UTC are not advised.
 #'
+#' @import data.table
+#' @import lubridate
+#' @importFrom vroom vroom_fwf
+#'
 #'
 #' @param files vector of files
 #' @param flag character of flag for measurement
@@ -30,7 +34,7 @@ read_md <- function(files,
   else if(!is.character(files)) stop('files is not a string')
   else if(unique(file.exists(files)) != TRUE) {
     stop('could not find files. Check file path')
-  }else writeLines('read md-data-raw')
+  }else writeLines('read md-data')
   # ____________________________________________________________________________
   # debug ----------------------------------------------------------------------
   debug <- F
@@ -48,6 +52,7 @@ read_md <- function(files,
       x,
       #col_types = c('ccccdddddddddddd'),
       col_types = c('cccccccccccccccc'),
+      #col_types = c('c', 'c', 'c', 'c', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'd'),
       vroom::fwf_cols(
         station = c(1,5),
         datum = c(6,13),

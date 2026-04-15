@@ -7,6 +7,10 @@
 #' precip_mm of class numeric and flag of class character for a single station.
 #' The function creates a data.table from the vectors.
 #'
+#'
+#' @import data.table
+#' @import lubridate
+#'
 #' @param station        abbreviation of the station with four characters
 #' @param timestamp      datetime of rainfall
 #' @param precip_mm      precipitation values in mm
