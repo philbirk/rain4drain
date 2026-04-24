@@ -111,13 +111,13 @@ read_md <- function(files,
   # create datetime-format
   dt_md <-
     dt_md[,
-          let(
-            datum = fifelse(nchar(datum) == 7,
-                           paste0('0', gsub(' ', '0', datum)),
-                           gsub(' ', '0', datum)),
-            uhrzeit = fifelse(nchar(uhrzeit) == 5,
-                             substr(paste0('0', uhrzeit), 1, 2),
-                             substr(uhrzeit, 1, 2))
+          data.table::let(
+            datum = data.table::fifelse(nchar(datum) == 7,
+                                        paste0('0', gsub(' ', '0', datum)),
+                                        gsub(' ', '0', datum)),
+            uhrzeit = data.table::fifelse(nchar(uhrzeit) == 5,
+                                          substr(paste0('0', uhrzeit), 1, 2),
+                                          substr(uhrzeit, 1, 2))
           )
     ][,
       timestamp := lubridate::ymd_hms(
@@ -136,7 +136,7 @@ read_md <- function(files,
   dt_md <-
     data.table::melt(dt_md,
                      id.vars = c('station', 'timestamp', 'kennzeichnung'),
-                     measure.vars = patterns('minute_'),
+                     measure.vars = data.table::patterns('minute_'),
                      variable.name = 'min_of',
                      value.name = 'precip_mm')
 
@@ -151,9 +151,9 @@ read_md <- function(files,
 
   # ............................................................................
   # impute missing datetimes
-  full_seq <- data.table()
+  full_seq <- data.table::data.table()
   for (s in unique(dt_md$station)) {
-    f_seq <- data.table(
+    f_seq <- data.table::data.table(
       station = s,
       timestamp = seq(
         min(lubridate::floor_date(dt_md$timestamp, unit = 'day')),
@@ -181,10 +181,14 @@ read_md <- function(files,
   # fill flags down
   dt_md <-
     dt_md[1,
-          kennzeichnung := ifelse(is.na(kennzeichnung), flag, kennzeichnung)
+          kennzeichnung := data.table::fifelse(is.na(kennzeichnung),
+                                               flag,
+                                               kennzeichnung)
     ][,
       kennzeichnung :=
-        kennzeichnung[nafill(replace(.I, is.na(kennzeichnung), NA), "locf")]
+        kennzeichnung[data.table::nafill(
+          replace(.I, is.na(kennzeichnung), NA), "locf")
+        ]
     ]
   # ............................................................................
 
@@ -194,12 +198,12 @@ read_md <- function(files,
     dt_md[kennzeichnung == 'A',
           precip_mm := 0
     ][precip_mm < 0,
-      let(
+      data.table::let(
         precip_mm = 0,
         kennzeichnung = 'A'
       )
     ]
-  setnames(dt_md, c('kennzeichnung'), c('flag'))
+  data.table::setnames(dt_md, c('kennzeichnung'), c('flag'))
   # ............................................................................
 
   # ____________________________________________________________________________

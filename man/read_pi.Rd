@@ -23,14 +23,19 @@ read_pi(
 
 \item{time_zone}{character of timezone, default 'CET'}
 }
+\value{
+Returns a continous time-series with flagged rainfall-data
+}
 \description{
 Reads rainfall-data from bwb pi-server and flags data
-('M' = measured, V' = validated, 'A' = no-record).
+('M' = measured, V' = validated, 'A' = no-record, 'I' = implausible).
 Invalid or no-record-data are handled as 0 mm rainfall values.
 }
 \examples{
+\dontrun{
 pi_data <- read_pi(station = '0101')
 
 pi_data <- read_pi('0101', '2026-01-01 00:00:00',
                    '2026-01-02 00:00:00', 5, 'CET')
+}
 }

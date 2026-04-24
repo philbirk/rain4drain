@@ -15,12 +15,24 @@
 #' @param timestamp      datetime of rainfall
 #' @param precip_mm      precipitation values in mm
 #' @param flag           flag of data
-#'                       ('M' = measured, V' = validated, 'A' = no-record)
+#'                       ('M' = measured, V' = validated,
+#'                       'A' = no-record, 'I' = implausible)
 #'
 #' @return Returns a data.table with valid and plausible rainfall-data
 #' @export
 #'
 #' @examples
+#' \dontrun{
+#' station <- '0101_Station'
+#' timestamp <- seq(lubridate::ymd_hms('2000-01-01 00:00:00'),
+#'                  lubridate::ymd_hms('2000-01-02 00:00:00'),
+#'                  '5 min')
+#' precip_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
+#' ts <- read_ts(station, timestamp, precip_mm)
+#'
+#' flag <- rep('M', times = length(timestamp))
+#' ts <- read_ts(station, timestamp, precip_mm)
+#' }
 read_ts <- function(station,
                     timestamp,
                     precip_mm,

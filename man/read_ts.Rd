@@ -14,7 +14,8 @@ read_ts(station, timestamp, precip_mm, flag = "M")
 \item{precip_mm}{precipitation values in mm}
 
 \item{flag}{flag of data
-('M' = measured, V' = validated, 'A' = no-record)}
+('M' = measured, V' = validated,
+'A' = no-record, 'I' = implausible)}
 }
 \value{
 Returns a data.table with valid and plausible rainfall-data
@@ -23,4 +24,17 @@ Returns a data.table with valid and plausible rainfall-data
 Function reads vector of timestamp of class POSIXlt and
 precip_mm of class numeric and flag of class character for a single station.
 The function creates a data.table from the vectors.
+}
+\examples{
+\dontrun{
+station <- '0101_Station'
+timestamp <- seq(lubridate::ymd_hms('2000-01-01 00:00:00'),
+                 lubridate::ymd_hms('2000-01-02 00:00:00'),
+                 '5 min')
+precip_mm <- sample(0.1:9.1, size = length(timestamp), replace = T)
+ts <- read_ts(station, timestamp, precip_mm)
+
+flag <- rep('M', times = length(timestamp))
+ts <- read_ts(station, timestamp, precip_mm)
+}
 }

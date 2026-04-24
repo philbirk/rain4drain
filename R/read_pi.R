@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Reads rainfall-data from bwb pi-server and flags data
-#' ('M' = measured, V' = validated, 'A' = no-record).
+#' ('M' = measured, V' = validated, 'A' = no-record, 'I' = implausible).
 #' Invalid or no-record-data are handled as 0 mm rainfall values.
 #'
 #'
@@ -16,14 +16,16 @@
 #' @param time_step interval of timestamps
 #' @param time_zone character of timezone, default 'CET'
 #'
-#' @return
+#' @return Returns a continous time-series with flagged rainfall-data
 #' @export
 #'
 #' @examples
+#' \dontrun{
 #' pi_data <- read_pi(station = '0101')
 #'
 #' pi_data <- read_pi('0101', '2026-01-01 00:00:00',
 #'                    '2026-01-02 00:00:00', 5, 'CET')
+#' }
 read_pi <- function(station,
                     start_time = '2026-01-01 00:00:00',
                     end_time = '2026-01-02 00:00:00',
@@ -37,15 +39,15 @@ read_pi <- function(station,
   debug <- F
   if (debug == T) {
     station <- '0101'
-    start_time <- '1990-01-01 00:00:00'
-    end_time <- '1990-01-02 00:00:00'
+    start_time <- '2000-01-01 00:00:00'
+    end_time <- '2025-01-01 00:00:00'
     time_step <- 5
     time_zone <- 'CET'
   }
   # ____________________________________________________________________________
   # defs -----------------------------------------------------------------------
   pi_server = 'LZLPI01.BWB.DE'
-  max_precip_allowed <- 4 * time_step
+  max_precip_allowed <- 3 * time_step
   # ............................................................................
   # ____________________________________________________________________________
 
@@ -69,7 +71,7 @@ read_pi <- function(station,
 
   # ............................................................................
   # loop over stations (signals)
-  pi_data_out <-data.table::data.table()
+  pi_data_out <- data.table::data.table()
   for (sig in seq_along(pi_sig_df$PIPoint)) {
     # ..........................................................................
     # create full sequence for imputation
@@ -147,12 +149,12 @@ read_pi <- function(station,
     pi_data$precip_mm <- data.table::nafill(pi_data$precip_mm, "locf") # fill
 
     pi_data <- pi_data[,
-                     lag_value :=
-                       data.table::shift(.(precip_mm),
-                                         type = "lag",
-                                         n = 1,
-                                         fill = 0), # 0 fill
-                     by = station
+                       lag_value :=
+                         data.table::shift(.(precip_mm),
+                                           type = "lag",
+                                           n = 1,
+                                           fill = 0), # 0 fill
+                       by = station
     ][,
       precip_mm := round(precip_mm - lag_value, 1)
     ][precip_mm < 0 | is.na(precip_mm) | abs(precip_mm) > max_precip_allowed,
@@ -212,19 +214,19 @@ read_pi <- function(station,
       pi_data_out <- rbind(pi_data_out, pi_data)
     } else{
       pi_halt_data[Value > 0,
-                  .(timestamp = Timestamp, halt_value = Value)
+                   .(timestamp = Timestamp, halt_value = Value)
       ] -> pi_halt_data
 
       pi_halt_data[pi_data, on = "timestamp"] -> pi_data
 
       pi_data[halt_value == 1,
-                 let(
-                   precip_mm = 0,
-                   flag = 'A' # wenn halt -> ausfallzeit = -1
-                 )
+              let(
+                precip_mm = 0,
+                flag = 'A' # wenn halt -> ausfallzeit = -1
+              )
       ] -> pi_data
 
-      pi_data[, .(station, timestamp, precip_mm, flag)] -> pi_data
+      pi_data <- pi_data[, .(station, timestamp, precip_mm, flag)]
 
       pi_data_out <- rbind(pi_data_out, pi_data)
     }
