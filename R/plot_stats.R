@@ -29,8 +29,8 @@
 #'
 #' x <- rain4drain::to_stats(rain4drain::to_semi_ts(data.table::copy(pi_data)))
 #'
-#' plot_return_perriod <- plot_stats(x)
-#' plot_return_perriod <- plot_stats(x, 'return_period')
+#' plot_stats(x)
+#' plot_stats(x, 'return_period')
 #' }
 plot_stats <- function(x,
                        type = 'return_period'
@@ -71,7 +71,7 @@ plot_stats <- function(x,
   # ............................................................................
   # def plot: return_period
   if(type == 'return_period') {
-    #plot_out <-
+    plot_out <-
       plot_x |>
       echarts4r::e_charts(event_start) |>
       echarts4r::e_x_axis(axisLabel = list(fontSize = 16)) |>
@@ -113,7 +113,7 @@ plot_stats <- function(x,
   # ............................................................................
   # def plot: dwd_warning
   if(type == 'dwd_warning') {
-    #plot_out <-
+    plot_out <-
       plot_x |>
       echarts4r::e_charts(event_start) |>
       echarts4r::e_x_axis(axisLabel = list(fontSize = 16)) |>
@@ -155,7 +155,7 @@ plot_stats <- function(x,
   # ............................................................................
   # def plot: duration_return_period
   if(type == 'duration_return_period') {
-    #plot_out <-
+    plot_out <-
     plot_x[, let(
       max_duration_level = as.numeric(sub("\\|.*", "", duration_level)),
       max_precip_of_duration_level_mm = as.numeric(sub("\\|.*", "", precip_of_duration_level_mm))
@@ -200,6 +200,6 @@ plot_stats <- function(x,
   # ____________________________________________________________________________
   # return ---------------------------------------------------------------------
   writeLines('returned a plot')
-  #plot_out
+  plot_out
   # ____________________________________________________________________________
 }
